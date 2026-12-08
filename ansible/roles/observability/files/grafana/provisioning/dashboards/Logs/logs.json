@@ -119,6 +119,7 @@
         "wrapLogMessage": false,
         "prettifyLogMessage": false,
         "enableLogDetails": true,
+        "detailsMode": "sidebar",
         "dedupStrategy": "none",
         "sortOrder": "Descending"
       },

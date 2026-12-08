@@ -19,8 +19,18 @@ loki.process "health" {
   stage.drop {
     expression = `"log":""[,}]`
   }
+  stage.match {
+    selector = `{service="nginx"}`
+    stage.json {
+      expressions = { request_method = "", upstream_status = "" }
+    }
+    stage.drop {
+      source     = "request_method,upstream_status"
+      expression = `^(POST|PUT|PATCH|DELETE);([123]\d\d|4(0[0245-9]|[1-9]\d))$`
+    }
+  }
   stage.drop {
-    expression = `"upstream_status":"[1-4]`
+    expression = `\[notice\] \d+#\d+: |/docker-entrypoint`
   }
 }
 
