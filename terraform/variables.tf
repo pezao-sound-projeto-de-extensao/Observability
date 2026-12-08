@@ -4,9 +4,20 @@ variable "aws_region" {
 }
 
 variable "private_ip" {
-  description = "IP privado fixo da EC2 (subnet app-1). Contrato com o repo infra: otel_endpoint_ip."
+  description = "IP privado fixo da EC2, dentro de subnet_cidr. Contrato com o repo infra: otel_endpoint_ip."
   type        = string
-  default     = "10.0.2.120"
+  default     = "10.0.4.10"
+}
+
+variable "subnet_cidr" {
+  description = "Subnet dedicada da observabilidade, no espaço livre da VPC /21 do prod"
+  type        = string
+  default     = "10.0.4.0/25"
+}
+
+variable "subnet_availability_zone" {
+  type    = string
+  default = "c"
 }
 
 variable "instance_type" {

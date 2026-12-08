@@ -6,13 +6,6 @@ data "aws_vpc" "main" {
   }
 }
 
-data "aws_subnet" "app_1" {
-  vpc_id = data.aws_vpc.main.id
-  tags = {
-    Name = "app_subnet-StockFlow-vpc-${var.aws_region}a"
-  }
-}
-
 data "aws_route_table" "private" {
   vpc_id = data.aws_vpc.main.id
   tags = {
