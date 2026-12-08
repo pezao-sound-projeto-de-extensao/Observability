@@ -6,13 +6,6 @@ data "aws_vpc" "main" {
   }
 }
 
-data "aws_subnet" "app_1" {
-  vpc_id = data.aws_vpc.main.id
-  tags = {
-    Name = "app_subnet-StockFlow-vpc-${var.aws_region}a"
-  }
-}
-
 data "aws_route_table" "private" {
   vpc_id = data.aws_vpc.main.id
   tags = {
@@ -58,4 +51,8 @@ data "aws_lb" "main" {
 data "aws_lb_listener" "http" {
   load_balancer_arn = data.aws_lb.main.arn
   port              = 80
+}
+
+data "aws_sns_topic" "alerts" {
+  name = "alb-healthy-hosts-alerts"
 }

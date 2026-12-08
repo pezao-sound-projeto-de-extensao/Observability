@@ -2,6 +2,7 @@ locals {
   ingress = {
     3000  = [data.aws_security_group.lb.id]
     3500  = [data.aws_security_group.app.id, data.aws_security_group.web.id]
+    4317  = [data.aws_security_group.app.id]
     4318  = [data.aws_security_group.app.id]
     4040  = [data.aws_security_group.app.id]
     9999  = [data.aws_security_group.app.id, data.aws_security_group.web.id]
@@ -40,12 +41,12 @@ resource "aws_security_group" "observability" {
 resource "aws_instance" "observability" {
   ami                    = var.ami_id
   instance_type          = var.instance_type
-  subnet_id              = data.aws_subnet.app_1.id
+  subnet_id              = aws_subnet.observability.id
   private_ip             = var.private_ip
   vpc_security_group_ids = [aws_security_group.observability.id]
   key_name               = var.key_name
   iam_instance_profile   = "LabInstanceProfile"
-  depends_on             = [terraform_data.buckets]
+  depends_on             = [terraform_data.buckets, aws_route_table_association.observability]
 
   associate_public_ip_address = false
 

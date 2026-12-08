@@ -4,9 +4,20 @@ variable "aws_region" {
 }
 
 variable "private_ip" {
-  description = "IP privado fixo da EC2 (subnet app-1). Contrato com o repo infra: otel_endpoint_ip."
+  description = "IP privado fixo da EC2, dentro de subnet_cidr. Contrato com o repo infra: otel_endpoint_ip."
   type        = string
-  default     = "10.0.2.120"
+  default     = "10.0.4.10"
+}
+
+variable "subnet_cidr" {
+  description = "Subnet dedicada da observabilidade, no espaço livre da VPC /21 do prod"
+  type        = string
+  default     = "10.0.4.0/25"
+}
+
+variable "subnet_availability_zone" {
+  type    = string
+  default = "c"
 }
 
 variable "instance_type" {
@@ -36,12 +47,4 @@ variable "grafana_admin_password" {
   description = "Senha do admin do Grafana (sem aspas simples)"
   type        = string
   default     = "admin123"
-  sensitive   = true
-}
-
-variable "discord_webhook_url" {
-  description = "Webhook do Discord para os alertas do Grafana (vazio = sem contact point)"
-  type        = string
-  default     = ""
-  sensitive   = true
 }
